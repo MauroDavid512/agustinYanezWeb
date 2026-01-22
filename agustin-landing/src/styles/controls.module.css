@@ -1,0 +1,68 @@
+.controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.muteBtn {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.slider {
+  width: 140px;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .slider {
+    width: 110px;
+  }
+}
+
+.hint {
+  position: fixed;
+  right: 16px;
+  bottom: 74px;
+  z-index: 6;
+
+  padding: 8px 12px;
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hintHidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}

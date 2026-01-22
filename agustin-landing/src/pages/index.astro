@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroVideo from "../components/HeroVideo.astro";
+import VideoControls from "../components/VideoControls.astro";
+import HeroContent from "../components/HeroContent.astro";
+---
+
+<BaseLayout title="Agustín Yañez">
+  <HeroVideo videoId="JvIiMubeVRw" />
+  <VideoControls />
+
+  <main style="position: relative; z-index: 1;">
+    <HeroContent />
+
+    <section id="servicios" style="min-height: 100vh; padding: 96px 24px; color: #fff;">
+      <h2 style="margin:0 0 16px 0;">Servicios</h2>
+      <p style="max-width: 70ch; margin: 0; opacity: .9;">
+        Acá va el contenido de servicios...
+      </p>
+    </section>
+
+    <section id="contacto" style="min-height: 80vh; padding: 96px 24px; color: #fff;">
+      <h2 style="margin:0 0 16px 0;">Contacto</h2>
+      <p style="max-width: 70ch; margin: 0; opacity: .9;">
+        Acá va el contenido de contacto...
+      </p>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,105 @@
+---
+import styles from "../styles/controls.module.css";
+---
+
+<div class={`${styles.hint} sound-hint`} id="soundHint">
+  Activá el sonido <br> para una mejor experiencia
+</div>
+
+<div
+  class={styles.controls}
+  role="group"
+  aria-label="Controles de audio del video"
+>
+  <button class={styles.muteBtn} type="button" id="muteBtn" aria-pressed="true">
+    🔇
+  </button>
+
+  <input
+    class={styles.slider}
+    type="range"
+    id="volumeSlider"
+    min="0"
+    max="100"
+    value="30"
+    aria-label="Volumen"
+  />
+</div>
+
+<script>
+  type PlayerState = { muted: boolean; volume: number };
+
+  type PlayerAPI = {
+    toggleMute: () => PlayerState;
+    setVolume: (v: string | number) => PlayerState;
+    getState: () => PlayerState;
+  };
+
+  const getAPI = (): PlayerAPI | null => {
+    const w = window as Window & { __AGUSTIN_PLAYER_API__?: PlayerAPI };
+    return w.__AGUSTIN_PLAYER_API__ ?? null;
+  };
+
+  const muteBtn = document.getElementById(
+    "muteBtn",
+  ) as HTMLButtonElement | null;
+  const soundHint = document.getElementById(
+    "soundHint",
+  ) as HTMLDivElement | null;
+  const volumeSlider = document.getElementById(
+    "volumeSlider",
+  ) as HTMLInputElement | null;
+
+  const hideHint = () => {
+    if (!soundHint) return;
+    soundHint.classList.add("hintHidden");
+  };
+
+  const syncUI = (state: PlayerState) => {
+    if (!muteBtn || !volumeSlider) return;
+
+    const muted = Boolean(state.muted);
+    const volume = Number(state.volume);
+
+    muteBtn.setAttribute("aria-pressed", String(!muted));
+    muteBtn.textContent = muted || volume === 0 ? "🔇" : "🔊";
+
+    if (!Number.isNaN(volume)) volumeSlider.value = String(volume);
+  };
+
+  const initUI = () => {
+    const api = getAPI();
+    if (!api) return;
+    syncUI(api.getState());
+  };
+
+  window.addEventListener("agustin:player-ready", initUI);
+  initUI();
+
+  muteBtn?.addEventListener("click", () => {
+    const api = getAPI();
+    if (!api) return;
+
+    const state = api.toggleMute();
+    syncUI(state);
+
+    if (!state.muted && state.volume > 0) {
+      hideHint();
+    }
+  });
+
+  volumeSlider?.addEventListener("input", (e: Event) => {
+    const api = getAPI();
+    if (!api) return;
+
+    const target = e.target as HTMLInputElement | null;
+    if (!target) return;
+
+    const state = api.setVolume(target.value);
+    syncUI(state);
+
+    if (Number(target.value) > 0) {
+      hideHint();
+    }
+  });
+</script>

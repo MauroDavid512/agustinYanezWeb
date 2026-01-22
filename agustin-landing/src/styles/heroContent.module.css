@@ -1,0 +1,109 @@
+/* Esta sección define cuánto “dura” el efecto en scroll */
+.section {
+  position: relative;
+  height: 260vh;
+}
+
+/* Sticky que fija el contenido en pantalla mientras se scrollea */
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 1;
+  color: #fff;
+}
+
+.container {
+  width: min(980px, 92vw);
+  text-align: center;
+
+  padding: 100px;
+  background-color: rgba(0, 0, 0, 0.30);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  will-change: opacity, transform;
+}
+
+.inner {
+  will-change: opacity, transform;
+}
+
+/* ----------- TEXT ----------- */
+
+.title {
+  margin: 0;
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 14px 0 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  opacity: 0.9;
+}
+
+/* ----------- CTA ----------- */
+
+.ctaRow {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ctaPrimary {
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+}
+
+.ctaSecondary {
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+/* ----------- ANIMATIONS (el container NO se mueve con scroll, solo cambia de estado) ----------- */
+
+.container[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(60px);
+  pointer-events: none;
+}
+
+.container[data-state="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.container[data-state="exit"] {
+  opacity: 0;
+  transform: translateY(-60px);
+  transition: opacity 600ms ease, transform 600ms ease;
+  pointer-events: none;
+}
+
+/* ----------- RESPONSIVE ----------- */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 48px 28px;
+  }
+}

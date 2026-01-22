@@ -1,0 +1,65 @@
+---
+import styles from "../styles/heroContent.module.css";
+---
+
+<section class={styles.section} data-hero-section>
+  <div class={styles.sticky}>
+    <div class={styles.container} data-hero-box data-state="hidden">
+      <div class={styles.inner}>
+        <h1 class={styles.title}>Agustín Yañez</h1>
+        <p class={styles.subtitle}>
+          Músico Saxofonista • Sesiones • Producción • Shows
+        </p>
+
+        <div class={styles.ctaRow}>
+          <a class={styles.ctaPrimary} href="#contacto">Contacto</a>
+          <a class={styles.ctaSecondary} href="#shows">Ver shows</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const section = document.querySelector('[data-hero-section]');
+    const box = document.querySelector('[data-hero-box]');
+    if (!section || !box) return;
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    const setState = (state) => {
+      if (box.getAttribute('data-state') !== state) {
+        box.setAttribute('data-state', state);
+      }
+    };
+
+    const handleScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const windowH = window.innerHeight || document.documentElement.clientHeight;
+
+      const total = rect.height + windowH;
+      const current = windowH - rect.top;
+      const progress = clamp01(current / total);
+
+      if (progress < 0.06) {
+        setState('hidden');
+        return;
+      }
+
+      if (progress <= 0.35) {
+        setState('visible');
+        return;
+      }
+
+      setState('exit');
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    document.addEventListener('astro:before-swap', () => {
+      window.removeEventListener('scroll', handleScroll);
+    });
+  })();
+</script>
